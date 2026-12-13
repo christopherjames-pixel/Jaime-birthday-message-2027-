@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(-45deg, #caf0f8, #e0f7fa, #fdf0d5, #90e0ef);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Quicksand', 'Arial Rounded MT Bold', Arial, sans-serif;
+    font-weight: 600;
+    overflow: hidden;
+    position: relative;
+    padding: 0 1.25rem;
+}
+
+.cursor {
+    width: 20px;
+    height: 20px;
+    background: #00b4d8;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+    transition: transform 0.2s;
+}
+
+.container {
+    text-align: center;
+    z-index: 1;
+    position: relative;
+    margin-bottom: 60px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    font-size: 3.5rem;
+    line-height: 1.3;
+    color: #0077b6;
+    text-shadow: 0 2px 12px rgba(0, 180, 216, 0.35);
+    margin-bottom: 2rem;
+    opacity: 0;
+}
+
+.greeting {
+    font-size: 1.5rem;
+    color: #05668d;
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    min-height: 2em;
+}
+
+.cta-button {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-family: inherit;
+    font-weight: 600;
+    background: linear-gradient(45deg, #0077b6, #00b4d8);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 150, 199, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+}
+
+.cta-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(0, 150, 199, 0.7);
+}
+
+.floating {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 2.1rem; }
+    .greeting { font-size: 1.15rem; min-height: 3.5em; }
+    .cta-button { font-size: 1rem; }
+}
+
+/* Hide the mouse-follow cursor on phones/tablets */
+@media (hover: none) {
+    .cursor { display: none; }
+    * { cursor: auto; }
+}
